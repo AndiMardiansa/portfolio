@@ -134,12 +134,20 @@ stars.innerHTML=sh;
 
 /* ---------- theme ---------- */
 var themeBtn=document.getElementById("themeBtn");
+var themeManual=false;
 function setTheme(dark){
  document.documentElement.setAttribute("data-theme",dark?"dark":"light");
  themeBtn.textContent=dark?"☾":"☀";
 }
-setTheme(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+function themeByHour(){
+ var h=new Date().getHours();
+ return h>=6&&h<18?false:true;
+}
+function applyAutoTheme(){ if(!themeManual) setTheme(themeByHour()); }
+applyAutoTheme();
+setInterval(applyAutoTheme,60000);
 themeBtn.addEventListener("click",function(){
+ themeManual=true;
  setTheme(document.documentElement.getAttribute("data-theme")!=="dark");
 });
 
