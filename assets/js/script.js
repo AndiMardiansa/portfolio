@@ -7,7 +7,8 @@ var PROJECTS=[
   built:"LabCraft is a web wizard: pick the practicum and its schedule slot, fill in your data, and a clean, ready-to-submit report is generated for you. It has an admin panel, saved drafts, and schedule slots for each practicum (Data Structures, Databases, Data Communication & Computer Networks, Statistics).",
   points:["A step-by-step wizard so no section gets skipped","Saved drafts you can pick up anytime","SQLite in WAL mode so it stays fast under shared use","An admin panel for managing access"],
   link:"https://andimardiansa.pythonanywhere.com",linkLabel:"Open LabCraft ↗"},
- {id:"pos",title:"POS-Offline",cls:"t-pos",tagline:"An offline point-of-sale app for small businesses — it works without internet.",
+ {id:"pos",img:"assets/img/pos-kasir.png",alt:"POS-Offline cashier screen — Warmindo Anca product grid and cart",title:"POS-Offline",cls:"t-pos",tagline:"An offline point-of-sale app for small businesses — it works without internet.",
+  shots:[{src:"assets/img/pos-kasir.png",cap:"Cashier — product grid and cart"},{src:"assets/img/pos-dashboard.png",cap:"Dashboard — Warmindo Anca"},{src:"assets/img/pos-pembayaran.png",cap:"Cash payment — Rp 50.000 paid, Rp 34.000 change"},{src:"assets/img/pos-pembayaran-qris.png",cap:"QRIS payment"},{src:"assets/img/pos-produk.png",cap:"Products — list (A–I)"},{src:"assets/img/pos-produk-2.png",cap:"Products — list (N–T)"},{src:"assets/img/pos-riwayat.png",cap:"Transaction history — 5 sales"},{src:"assets/img/pos-laporan.png",cap:"Reports — top products and busy hours"},{src:"assets/img/pos-pengaturan.png",cap:"Settings menu"},{src:"assets/img/pos-printer.png",cap:"Printer — Bluetooth search"},{src:"assets/img/pos-data.png",cap:"Data — export, backup and restore"},{src:"assets/img/pos-toko.png",cap:"Store settings — Warmindo Anca"}],
   tags:["React Native","TypeScript","Expo"],
   meta:[["Role","Solo builder"],["Status","Open source"],["Year","2026"]],
   problem:"Many small businesses have unstable internet connections but still need a digital cash register. Most point-of-sale apps require being online.",
@@ -60,8 +61,10 @@ document.getElementById("workGrid").innerHTML=PROJECTS.map(function(p,i){
 
 /* ---------- modal ---------- */
 var overlay=document.getElementById("overlay");
+var currentShots=null;
 function openProject(id){
  var p=PROJECTS.filter(function(x){return x.id===id;})[0]; if(!p)return;
+ currentShots=p.shots||null;
  document.getElementById("sheetTitle").textContent=p.title;
  document.getElementById("sheetHead").className="sheet-head "+p.cls;
  document.getElementById("sheetBody").innerHTML=
@@ -70,6 +73,7 @@ function openProject(id){
   '<h4>The problem</h4><p>'+p.problem+'</p>'+
   '<h4>What I built</h4><p>'+p.built+'</p>'+
   '<h4>Highlights</h4><ul>'+p.points.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul>'+
+  (p.shots?'<h4>Screenshots</h4><div class="shot-grid">'+p.shots.map(function(s,i){return '<button data-shot="'+i+'" aria-label="View screenshot: '+s.cap+'"><img src="'+s.src+'" alt="'+s.cap+'" loading="lazy"><span>'+s.cap+'</span></button>';}).join("")+'</div>':"")+
   '<div class="tags" style="margin:22px 0">'+p.tags.map(function(t){return '<span class="tag">'+t+'</span>';}).join("")+'</div>'+
   '<a class="btn primary" href="'+p.link+'" target="_blank" rel="noopener">'+p.linkLabel+'</a>';
  overlay.classList.add("open"); document.body.style.overflow="hidden";
@@ -81,7 +85,29 @@ document.getElementById("workGrid").addEventListener("click",function(e){
 });
 document.getElementById("closeBtn").addEventListener("click",closeModal);
 overlay.addEventListener("click",function(e){if(e.target===overlay)closeModal();});
-document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal();});
+document.getElementById("sheetBody").addEventListener("click",function(e){
+ var b=e.target.closest("[data-shot]"); if(b&&currentShots)openLightbox(parseInt(b.getAttribute("data-shot"),10));
+});
+document.addEventListener("keydown",function(e){
+ if(lb.classList.contains("open")){
+  if(e.key==="Escape")closeLightbox();
+  else if(e.key==="ArrowRight")stepLightbox(1);
+  else if(e.key==="ArrowLeft")stepLightbox(-1);
+  return;
+ }
+ if(e.key==="Escape")closeModal();
+});
+
+/* ---------- lightbox ---------- */
+var lb=document.getElementById("lightbox"),lbImg=document.getElementById("lbImg"),lbCap=document.getElementById("lbCap"),lbCount=document.getElementById("lbCount"),lbIdx=0;
+function showLb(){var s=currentShots[lbIdx];lbImg.setAttribute("src",s.src);lbImg.setAttribute("alt",s.cap);lbCap.textContent=s.cap;lbCount.textContent=(lbIdx+1)+" / "+currentShots.length;}
+function openLightbox(i){if(!currentShots)return;lbIdx=i;showLb();lb.classList.add("open");}
+function stepLightbox(d){if(!currentShots)return;lbIdx=(lbIdx+d+currentShots.length)%currentShots.length;showLb();}
+function closeLightbox(){lb.classList.remove("open");lbImg.removeAttribute("src");}
+document.getElementById("lbClose").addEventListener("click",closeLightbox);
+document.getElementById("lbPrev").addEventListener("click",function(){stepLightbox(-1);});
+document.getElementById("lbNext").addEventListener("click",function(){stepLightbox(1);});
+lb.addEventListener("click",function(e){if(e.target===lb)closeLightbox();});
 
 /* ---------- hero title: split into letters for the per-letter hover ---------- */
 function letterWord(word){
