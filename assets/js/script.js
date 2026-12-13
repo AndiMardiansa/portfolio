@@ -7,14 +7,36 @@ var PROJECTS=[
   built:"LabCraft is a web wizard: pick the practicum and its schedule slot, fill in your data, and a clean, ready-to-submit report is generated for you. It has an admin panel, saved drafts, and schedule slots for each practicum (Data Structures, Databases, Data Communication & Computer Networks, Statistics).",
   points:["A step-by-step wizard so no section gets skipped","Saved drafts you can pick up anytime","SQLite in WAL mode so it stays fast under shared use","An admin panel for managing access"],
   link:"https://andimardiansa.pythonanywhere.com",linkLabel:"Open LabCraft ↗"},
- {id:"pos",img:"assets/img/pos-kasir.png",alt:"POS-Offline cashier screen — Warmindo Anca product grid and cart",title:"POS-Offline",cls:"t-pos",tagline:"An offline point-of-sale app for small businesses — it works without internet.",
-  shots:[{src:"assets/img/pos-kasir.png",cap:"Cashier — product grid and cart"},{src:"assets/img/pos-dashboard.png",cap:"Dashboard — Warmindo Anca"},{src:"assets/img/pos-pembayaran.png",cap:"Cash payment — Rp 50.000 paid, Rp 34.000 change"},{src:"assets/img/pos-pembayaran-qris.png",cap:"QRIS payment"},{src:"assets/img/pos-produk.png",cap:"Products — list (A–I)"},{src:"assets/img/pos-produk-2.png",cap:"Products — list (N–T)"},{src:"assets/img/pos-riwayat.png",cap:"Transaction history — 5 sales"},{src:"assets/img/pos-riwayat-detail.png",cap:"Transaction detail — order #3, Rp 40.000"},{src:"assets/img/pos-laporan.png",cap:"Reports — top products and busy hours"},{src:"assets/img/pos-laporan-2.png",cap:"Reports — busy hours"},{src:"assets/img/pos-pengaturan.png",cap:"Settings menu"},{src:"assets/img/pos-printer.png",cap:"Printer — Bluetooth search"},{src:"assets/img/pos-data.png",cap:"Data — export, backup and restore"},{src:"assets/img/pos-toko.png",cap:"Store settings — Warmindo Anca"}],
+ {id:"pos",img:"assets/img/pos-kasir.png",alt:"POS-Offline cashier screen for the Warmindo Anca demo store — warmindo product grid with a cart totaling Rp 16.000",title:"POS-Offline",cls:"t-pos",tagline:"An offline point-of-sale app for small businesses — it works without internet.",
+  gallery:[
+   ["assets/img/pos-kasir.png","Cashier — product grid & cart"],
+   ["assets/img/pos-dashboard.png","Dashboard — today's sales at a glance"],
+   ["assets/img/pos-pembayaran.png","Payment — cash"],
+   ["assets/img/pos-pembayaran-qris.png","Payment — static QRIS"],
+   ["assets/img/pos-produk.png","Products — the warmindo menu"],
+   ["assets/img/pos-produk-2.png","Products — more of the menu"],
+   ["assets/img/pos-riwayat.png","Transaction history"],
+   ["assets/img/pos-riwayat-detail.png","Transaction detail — order #3, Rp 40.000"],
+   ["assets/img/pos-laporan.png","Sales reports"],
+   ["assets/img/pos-laporan-2.png","Reports — busy hours"],
+   ["assets/img/pos-pengaturan.png","Settings"],
+   ["assets/img/pos-printer.png","Bluetooth receipt printer"],
+   ["assets/img/pos-data.png","Data — backup & export"],
+   ["assets/img/pos-toko.png","Store profile — Warmindo Anca"]
+  ],
   tags:["React Native","TypeScript","Expo"],
   meta:[["Role","Solo builder"],["Status","Open source"],["Year","2026"]],
   problem:"Many small businesses have unstable internet connections but still need a digital cash register. Most point-of-sale apps require being online.",
   built:"POS-Offline is a point-of-sale app built with Expo / React Native + TypeScript that works fully offline: data is stored locally in SQLite, with static QRIS payments, 58mm Bluetooth receipt printing, sales reports, and CSV export.",
   points:["100% offline — local data via expo-sqlite","Static QRIS for cashless payments","58mm Bluetooth receipt printing","Reports and CSV export for bookkeeping"],
   link:"https://github.com/AndiMardiansa/POS-Offline",linkLabel:"View on GitHub ↗"},
+ {id:"sikeu",img:"assets/img/project-sikeu.jpg",alt:"SiKeu Mahasiswa dashboard — balance card, monthly income and expenses, savings target progress, and recent transactions",title:"SiKeu Mahasiswa",cls:"t-sikeu",tagline:"A student finance tracker — income, expenses, savings targets, and monthly reports.",
+  tags:["PHP native","MySQL","Open source"],
+  meta:[["Role","Solo builder"],["Status","Open source"],["Year","2026"]],
+  problem:"Student money disappears fast — allowance, freelance income, rent, food, data packages — and most students have no idea where it went until the balance is empty. Notes apps and spreadsheets rarely survive past the first week.",
+  built:"SiKeu Mahasiswa is a full-stack finance app in native PHP (PDO) + MySQL with a vanilla HTML/CSS/JS frontend, no framework anywhere. Students register and log in with their NIM, then track income and expenses from a dashboard that pulls everything live from a JSON API: balance, this month's totals, a 6-month income-vs-expense chart, a savings target with a progress ring and an estimate of how many months are left, and monthly reports that print straight to PDF.",
+  points:["NIM login & registration with hashed passwords and sessions","A live dashboard: balance, monthly totals, recent transactions","A 6-month SVG chart built from real transaction data","Savings targets with progress tracking and a finish-date estimate","Monthly reports with a month picker, printable to PDF","Prepared statements throughout — no SQL injection holes"],
+  link:"https://github.com/AndiMardiansa/sikeu-mahasiswa",linkLabel:"View on GitHub ↗"},
  {id:"ppdb",img:"assets/img/project-ppdb.jpg",alt:"PPDB App homepage for SMK Negeri 3 Palu — new student admissions",title:"PPDB App",cls:"t-ppdb",tagline:"A new student admissions system for SMK Negeri 3 Palu.",
   tags:["Laravel 12","MySQL","Live"],
   meta:[["Role","Solo builder"],["Status","Live"],["Year","2026"]],
@@ -49,7 +71,7 @@ var PROJECTS=[
 function mockHTML(c1,c2){return '<div class="mock"><div class="bar"><i style="background:#ff6b6b"></i><i style="background:#ffd84d"></i><i style="background:#2fbf8f"></i></div>'+
  '<div class="skel mid"></div><div class="skel"></div><div class="skel short"></div>'+
  '<div class="row"><div class="chipbox" style="background:'+c1+'"></div><div class="chipbox" style="background:'+c2+'"></div><div class="chipbox" style="background:#eef3fb"></div></div></div>';}
-var MOCKS=[["#bcd9fb","#ffe3d3"],["#bdeed6","#fff0c9"],["#ffd9c4","#dbeafe"],["#e3d9fb","#ffd9e8"],["#c9d4fb","#d3f0fb"],["#ffe9c4","#ffd9e8"]];
+var MOCKS=[["#bcd9fb","#ffe3d3"],["#ffd9c4","#dbeafe"],["#c4e0fb","#ecd9fb"],["#c9d4fb","#d3f0fb"],["#e3d9fb","#ffd9e8"],["#bdeed6","#fff0c9"],["#ffe9c4","#ffd9e8"]];
 document.getElementById("workGrid").innerHTML=PROJECTS.map(function(p,i){
  return '<button class="proj reveal" data-id="'+p.id+'" aria-haspopup="dialog">'+
   (p.img?'<div class="thumb shot"><img src="'+p.img+'" alt="'+p.alt+'" loading="lazy"></div>'
@@ -60,11 +82,10 @@ document.getElementById("workGrid").innerHTML=PROJECTS.map(function(p,i){
 }).join("");
 
 /* ---------- modal ---------- */
-var overlay=document.getElementById("overlay");
-var currentShots=null;
+var overlay=document.getElementById("overlay"),currentProject=null;
 function openProject(id){
  var p=PROJECTS.filter(function(x){return x.id===id;})[0]; if(!p)return;
- currentShots=p.shots||null;
+ currentProject=p;
  document.getElementById("sheetTitle").textContent=p.title;
  document.getElementById("sheetHead").className="sheet-head "+p.cls;
  document.getElementById("sheetBody").innerHTML=
@@ -73,7 +94,11 @@ function openProject(id){
   '<h4>The problem</h4><p>'+p.problem+'</p>'+
   '<h4>What I built</h4><p>'+p.built+'</p>'+
   '<h4>Highlights</h4><ul>'+p.points.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul>'+
-  (p.shots?'<h4>Screenshots</h4><div class="shot-grid">'+p.shots.map(function(s,i){return '<button data-shot="'+i+'" aria-label="View screenshot: '+s.cap+'"><img src="'+s.src+'" alt="'+s.cap+'" loading="lazy"><span>'+s.cap+'</span></button>';}).join("")+'</div>':"")+
+  (p.gallery?'<h4>Screenshots</h4><div class="gallery">'+p.gallery.map(function(g,i){
+    return '<figure><button class="shot-btn" data-shot="'+i+'" aria-label="View larger: '+g[1]+'">'+
+     '<img src="'+g[0]+'" alt="POS-Offline — '+g[1]+'" loading="lazy"></button>'+
+     '<figcaption>'+g[1]+'</figcaption></figure>';
+   }).join("")+'</div>':"")+
   '<div class="tags" style="margin:22px 0">'+p.tags.map(function(t){return '<span class="tag">'+t+'</span>';}).join("")+'</div>'+
   '<a class="btn primary" href="'+p.link+'" target="_blank" rel="noopener">'+p.linkLabel+'</a>';
  overlay.classList.add("open"); document.body.style.overflow="hidden";
@@ -85,29 +110,35 @@ document.getElementById("workGrid").addEventListener("click",function(e){
 });
 document.getElementById("closeBtn").addEventListener("click",closeModal);
 overlay.addEventListener("click",function(e){if(e.target===overlay)closeModal();});
-document.getElementById("sheetBody").addEventListener("click",function(e){
- var b=e.target.closest("[data-shot]"); if(b&&currentShots)openLightbox(parseInt(b.getAttribute("data-shot"),10));
-});
-document.addEventListener("keydown",function(e){
- if(lb.classList.contains("open")){
-  if(e.key==="Escape")closeLightbox();
-  else if(e.key==="ArrowRight")stepLightbox(1);
-  else if(e.key==="ArrowLeft")stepLightbox(-1);
-  return;
- }
- if(e.key==="Escape")closeModal();
-});
 
-/* ---------- lightbox ---------- */
-var lb=document.getElementById("lightbox"),lbImg=document.getElementById("lbImg"),lbCap=document.getElementById("lbCap"),lbCount=document.getElementById("lbCount"),lbIdx=0;
-function showLb(){var s=currentShots[lbIdx];lbImg.setAttribute("src",s.src);lbImg.setAttribute("alt",s.cap);lbCap.textContent=s.cap;lbCount.textContent=(lbIdx+1)+" / "+currentShots.length;}
-function openLightbox(i){if(!currentShots)return;lbIdx=i;showLb();lb.classList.add("open");}
-function stepLightbox(d){if(!currentShots)return;lbIdx=(lbIdx+d+currentShots.length)%currentShots.length;showLb();}
-function closeLightbox(){lb.classList.remove("open");lbImg.removeAttribute("src");}
+/* ---------- screenshot lightbox ---------- */
+var lightbox=document.getElementById("lightbox"),lbImg=document.getElementById("lbImg"),
+    lbCap=document.getElementById("lbCap"),lbShots=[],lbIdx=0;
+function showShot(i){
+ lbIdx=(i+lbShots.length)%lbShots.length;
+ lbImg.src=lbShots[lbIdx][0];
+ lbImg.alt="POS-Offline — "+lbShots[lbIdx][1];
+ lbCap.textContent=lbShots[lbIdx][1]+"  ·  "+(lbIdx+1)+" / "+lbShots.length;
+}
+function openLightbox(shots,i){lbShots=shots;showShot(i);lightbox.classList.add("open");
+ document.getElementById("lbClose").focus();}
+function closeLightbox(){lightbox.classList.remove("open");lbImg.removeAttribute("src");}
+document.getElementById("sheetBody").addEventListener("click",function(e){
+ var b=e.target.closest(".shot-btn"); if(!b)return;
+ if(currentProject&&currentProject.gallery)
+  openLightbox(currentProject.gallery,parseInt(b.dataset.shot,10));
+});
 document.getElementById("lbClose").addEventListener("click",closeLightbox);
-document.getElementById("lbPrev").addEventListener("click",function(){stepLightbox(-1);});
-document.getElementById("lbNext").addEventListener("click",function(){stepLightbox(1);});
-lb.addEventListener("click",function(e){if(e.target===lb)closeLightbox();});
+document.getElementById("lbPrev").addEventListener("click",function(){showShot(lbIdx-1);});
+document.getElementById("lbNext").addEventListener("click",function(){showShot(lbIdx+1);});
+lightbox.addEventListener("click",function(e){if(e.target===lightbox)closeLightbox();});
+document.addEventListener("keydown",function(e){
+ if(lightbox.classList.contains("open")){
+  if(e.key==="Escape")closeLightbox();
+  else if(e.key==="ArrowLeft")showShot(lbIdx-1);
+  else if(e.key==="ArrowRight")showShot(lbIdx+1);
+ }else if(e.key==="Escape")closeModal();
+});
 
 /* ---------- hero title: split into letters for the per-letter hover ---------- */
 function letterWord(word){

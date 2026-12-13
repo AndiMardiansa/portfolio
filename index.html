@@ -94,7 +94,7 @@
       <a class="btn ghost" href="#contact">Let's talk</a>
     </div>
     <div class="hero-stats">
-      <div class="stat"><b>6+</b>live / released projects</div>
+      <div class="stat"><b>7+</b>live / released projects</div>
       <div class="stat"><b>3rd Semester</b>Informatics · UAD</div>
       <div class="stat"><b>2× 1st Place</b>DARWIS Robot · 2026</div>
     </div>
@@ -114,7 +114,7 @@
   <div class="reveal">
     <span class="kicker">things I've built →</span>
     <h2>Selected Work</h2>
-    <p class="sub">Six projects that are live or released. Click a card to read the story behind it — the problem, how I built it, and the result.</p>
+    <p class="sub">Seven projects that are live or released. Click a card to read the story behind it — the problem, how I built it, and the result.</p>
   </div>
   <div class="work-grid" id="workGrid"></div>
 </section>
@@ -287,12 +287,13 @@
 </div>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
-  <button class="lb-close" id="lbClose" aria-label="Close viewer">✕</button>
-  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous screenshot">‹</button>
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Close viewer">✕</button>
   <img id="lbImg" alt="">
-  <button class="lb-nav lb-next" id="lbNext" aria-label="Next screenshot">›</button>
-  <div class="lb-cap" id="lbCap"></div>
-  <div class="lb-count" id="lbCount"></div>
+  <div class="lb-bar">
+    <button class="lb-btn" id="lbPrev" aria-label="Previous screenshot">←</button>
+    <span id="lbCap"></span>
+    <button class="lb-btn" id="lbNext" aria-label="Next screenshot">→</button>
+  </div>
 </div>
 
 <script src="assets/js/script.js"></script>
