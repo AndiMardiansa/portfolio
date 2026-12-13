@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Anca — Portfolio</title>
+<meta name="description" content="Andi Mardiansa (Anca) — an Informatics student at UAD who builds web apps, practicum tools, and robots.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<noscript></noscript>
+</head>
+<body>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+<nav aria-label="Main">
+  <a class="loc-pill" href="#top" aria-label="Anca — Yogyakarta, Indonesia">
+    <img src="assets/img/avatar.jpg" alt="">
+    <span class="loc-text loc-place">Yogyakarta, ID</span>
+    <span class="loc-text loc-avail">Available for work</span>
+    <span class="avail-dot" aria-hidden="true"></span>
+  </a>
+  <div class="navlinks">
+    <a href="#work">Work</a><a href="#achievements">Robot</a><a href="#about">About</a><a href="#playground">Playground</a>
+    <a class="work-with" href="#contact">✉ Let's talk</a>
+  </div>
+  <div class="nav-right">
+    <button class="iconbtn" id="themeBtn" aria-label="Toggle day / night" title="Day / night">☀</button>
+    <button class="iconbtn burger" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menuBackdrop" title="Menu">
+      <i></i><i></i>
+    </button>
+  </div>
+</nav>
+
+<div class="menu-backdrop" id="menuBackdrop" aria-hidden="true">
+  <div class="menu-card" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <div class="menu-head">
+      <span>Where to?</span>
+      <button class="menu-close" id="menuClose" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="menu-list">
+      <li><a href="#work"><small>01</small>Selected Work<span class="arr">↗</span></a></li>
+      <li><a href="#achievements"><small>02</small>Robot DARWIS<span class="arr">↗</span></a></li>
+      <li><a href="#about"><small>03</small>About me<span class="arr">↗</span></a></li>
+      <li><a href="#playground"><small>04</small>Playground<span class="arr">↗</span></a></li>
+      <li><a href="#contact"><small>05</small>Let's talk<span class="arr">↗</span></a></li>
+    </ul>
+    <div class="menu-foot">
+      <span class="dot"></span><span>Open to collaboration</span>
+      <button class="menu-music" id="menuMusicBtn" aria-label="Play background music">▶ Music</button>
+      <span class="mono">Yogyakarta, ID</span>
+    </div>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <img class="cloud-img cloud-d" src="assets/img/cloud.png" alt="" aria-hidden="true">
+  <img class="cloud-img cloud-a" src="assets/img/cloud.png" alt="" aria-hidden="true">
+  <img class="cloud-img cloud-b" src="assets/img/cloud.png" alt="" aria-hidden="true">
+  <img class="cloud-img cloud-e" src="assets/img/cloud.png" alt="" aria-hidden="true">
+  <img class="cloud-img cloud-c" src="assets/img/cloud.png" alt="" aria-hidden="true">
+  <div class="striped-sun" aria-hidden="true"></div>
+  <div id="stars" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <span class="hero-eyebrow"><i></i>Hello, I'm Anca</span>
+    <h1>Developer who<span class="line2"><span id="rotator">builds</span> things.</span></h1>
+
+    <div class="player" id="player">
+      <div class="vinyl" aria-hidden="true"></div>
+      <div class="player-mid">
+        <div class="track-title">Sekian, Terima Kasih</div>
+        <div class="track-artist">Lealona &amp; The Jeblogs</div>
+        <div class="progress" id="progress" role="slider" tabindex="0" aria-label="Music position" aria-valuemin="0" aria-valuemax="297" aria-valuenow="0">
+          <div class="progress-fill" id="progressFill"></div>
+          <div class="progress-knob" id="progressKnob"></div>
+        </div>
+        <div class="times"><span id="timeNow">0:00</span><span id="timeTotal">—:—</span></div>
+        <button class="play-btn" id="musicBtn" aria-label="Play Sekian, Terima Kasih by Lealona and The Jeblogs" title="Play music">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+        </button>
+      </div>
+      <div class="vinyl" aria-hidden="true"></div>
+    </div>
+    <div id="ytPlayer" aria-hidden="true"></div>
+    <p class="player-caption">A little music, while you explore.</p>
+
+    <div class="cta">
+      <a class="btn primary" href="#work">See projects ↓</a>
+      <a class="btn ghost" href="#contact">Let's talk</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b>6+</b>live / released projects</div>
+      <div class="stat"><b>3rd Semester</b>Informatics · UAD</div>
+      <div class="stat"><b>2× 1st Place</b>DARWIS Robot · 2026</div>
+    </div>
+    <div class="hero-foot">
+      <span class="foot-left">Web&nbsp;&nbsp;/&nbsp;&nbsp;Robot&nbsp;&nbsp;/&nbsp;&nbsp;UI</span>
+      <a href="#work">Explore selected work <span class="down">↓</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="page-sheet" id="pageSheet">
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="mq"></div></div>
+
+<main class="wrap">
+
+<section id="work">
+  <div class="reveal">
+    <span class="kicker">things I've built →</span>
+    <h2>Selected Work</h2>
+    <p class="sub">Six projects that are live or released. Click a card to read the story behind it — the problem, how I built it, and the result.</p>
+  </div>
+  <div class="work-grid" id="workGrid"></div>
+</section>
+
+<section id="achievements">
+  <div class="reveal">
+    <span class="kicker">not just code →</span>
+    <h2>Robot DARWIS 🏆</h2>
+    <p class="sub">Beyond the web, I compete with the <b>R-SCUAD</b> team (Robo Soccer Universitas Ahmad Dahlan) with our humanoid robot <b>DARWIS</b>. The result: two 1st-place wins in 2026. Swipe through the photos, or let them play on their own.</p>
+  </div>
+
+  <div class="carousel reveal" id="carousel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Photo gallery of the DARWIS robot and its achievements">
+    <div class="car-progress" id="carProgress"></div>
+    <div class="stage" id="carStage">
+      <figure class="slide active">
+        <img src="assets/img/darwis-ksti-backdrop.jpg" alt="Anca holding the 1st Place Humanoid Penalty Kick board and the R-SCUAD flag in front of the KSTI 26 backdrop" style="object-position:50% 32%">
+        <figcaption><span class="chip">🏆 1st Place · KSTI 26</span><h3>Humanoid Penalty Kick</h3>
+        <p>The trophy, the Rp4,000,000 prize board, and the R-SCUAD flag — Robo Soccer Universitas Ahmad Dahlan.</p></figcaption>
+      </figure>
+      <figure class="slide">
+        <img src="assets/img/darwis-ksti-trophy.jpg" alt="Anca on the KSTI 26 stage waving the orange Universitas Ahmad Dahlan flag while receiving the 1st Place board" loading="lazy" style="object-position:50% 28%">
+        <figcaption><span class="chip">🏆 1st Place · KSTI 26</span><h3>On the KSTI stage</h3>
+        <p>Waving the Universitas Ahmad Dahlan flag during the KSTI 26 Robotics Competition award ceremony.</p></figcaption>
+      </figure>
+      <figure class="slide">
+        <img src="assets/img/darwis-ksti-stage.jpg" alt="Anca holding the trophy and plaque for 1st Place in the UNLIMITED 2026 Humanoid Robot Soccer Competition at Universitas Semarang" loading="lazy" style="object-position:50% 38%">
+        <figcaption><span class="chip">🏆 1st Place · UNLIMITED 2026</span><h3>Champions at Universitas Semarang</h3>
+        <p>The trophy and plaque for 1st Place in the UNLIMITED 2026 Humanoid Robot Soccer Competition.</p></figcaption>
+      </figure>
+      <figure class="slide">
+        <img src="assets/img/darwis-usm-trophy.jpg" alt="Anca wearing the navy UAD uniform while lifting DARWIS, the number 3 humanoid robot, in a campus corridor" loading="lazy" style="object-position:50% 30%">
+        <figcaption><span class="chip">🤖 DARWIS Robot</span><h3>Meet DARWIS</h3>
+        <p>The number 3 humanoid robot I compete with alongside the R-SCUAD team.</p></figcaption>
+      </figure>
+      <figure class="slide">
+        <img src="assets/img/darwis-robot.jpg" alt="Anca wearing the orange UAD blazer while receiving the 1st Place award board at KSTI 26" loading="lazy" style="object-position:42% 30%">
+        <figcaption><span class="chip">🏆 KSTI 26</span><h3>The award moment</h3>
+        <p>The orange UAD blazer and the 1st Place board for the Humanoid Penalty Kick category.</p></figcaption>
+      </figure>
+    </div>
+    <div class="car-top">
+      <span class="car-count" id="carCount">1 / 5</span>
+      <button class="car-pause" id="carPause" aria-label="Pause autoplay">⏸</button>
+    </div>
+    <button class="car-btn car-prev" id="carPrev" aria-label="Previous photo">‹</button>
+    <button class="car-btn car-next" id="carNext" aria-label="Next photo">›</button>
+  </div>
+
+  <div class="thumbs reveal" id="carThumbs" role="tablist" aria-label="Choose a photo"></div>
+
+  <div class="awards reveal">
+    <div class="award"><div class="medal">🏆</div><div>
+      <h3>1st Place — Humanoid Penalty Kick</h3>
+      <p>KSTI 26 Robotics Competition, the Indonesian Convention on Science, Technology, and Industry.</p>
+      <span class="prize">Prize: Rp4,000,000</span>
+    </div></div>
+    <div class="award"><div class="medal">🥇</div><div>
+      <h3>1st Place — Humanoid Robot Soccer</h3>
+      <p>UNLIMITED 2026 at Universitas Semarang (USM), with the R-SCUAD team.</p>
+      <span class="prize">DARWIS Robot · No. 3</span>
+    </div></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-head reveal">
+    <span class="mono"><i></i>The person behind the code</span>
+    <span class="mono">03&nbsp;&nbsp;/&nbsp;&nbsp;A little about me</span>
+  </div>
+  <div class="about-grid">
+    <div class="taped-wrap reveal">
+      <figure class="taped-photo">
+        <span class="tape" aria-hidden="true"></span>
+        <svg class="asterisk" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" aria-hidden="true">
+          <path d="M50 6v88M14 28l72 44M86 28L14 72"/>
+        </svg>
+        <img src="assets/img/anca-portrait.jpg" alt="Photo of Anca wearing the navy UAD shirt at Universitas Ahmad Dahlan">
+        <figcaption>Hi, I'm Anca <span class="smiley" aria-hidden="true">☺</span></figcaption>
+      </figure>
+      <div class="face-note">
+        <span class="serif-it">a face behind the work&nbsp; ↗</span>
+        <span class="mono">●&nbsp;&nbsp;Yogyakarta, ID</span>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <p class="about-eyebrow">Developer. Maker. Always curious.</p>
+      <h2 class="about-title">Curious mind.<span class="dim">Thoughtful builder.</span></h2>
+      <p class="lead-p">I'm <b>Andi Mardiansa</b>, but everyone calls me <b>Anca</b> — a <b>third-semester Informatics student at Universitas Ahmad Dahlan</b>, Faculty of Industrial Technology, Yogyakarta. I learn fastest by building something real.</p>
+      <p>That's why my portfolio isn't filled with mockups: there's a practicum report generator my classmates actually use, a camping gear rental website running on a real server, an online student admissions app for a school, and an offline point-of-sale app for small businesses.</p>
+      <p>Beyond the web, I also do <b>robotics</b> with the <b>R-SCUAD</b> team — our humanoid robot <b>DARWIS</b> won <b>1st Place in Humanoid Penalty Kick at KSTI 26</b> and <b>1st Place in Humanoid Robot Soccer at UNLIMITED 2026</b> at Universitas Semarang.</p>
+      <p class="about-sign"><span>↳</span>If it can be made easier for other people, why not?</p>
+    </div>
+  </div>
+  <div class="traits reveal">
+    <div class="trait"><div class="ic" style="background:#ffe3d3">🧭</div><h3>Thinking about users</h3><p>I start from real problems people around me face, not from the technology first.</p></div>
+    <div class="trait"><div class="ic" style="background:#fff0c9">🎨</div><h3>Clean &amp; aesthetic</h3><p>A UI that's pleasant to look at isn't a bonus — it's part of the function.</p></div>
+    <div class="trait"><div class="ic" style="background:#d8f3e7">🔍</div><h3>Curious</h3><p>From native PHP to React Native, I'll try it if it solves the problem.</p></div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="reveal">
+    <span class="kicker">my go-to tools</span>
+    <h2>Toolbox</h2>
+    <p class="sub">What I've been using most lately.</p>
+  </div>
+  <div class="skills reveal">
+    <div class="skillbox"><h3>🌐 Web</h3><div class="tags"><span class="tag">PHP</span><span class="tag">Laravel</span><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">HTML &amp; CSS</span><span class="tag">MySQL</span><span class="tag">SQLite</span><span class="tag">MongoDB</span></div></div>
+    <div class="skillbox"><h3>📱 Mobile &amp; Tools</h3><div class="tags"><span class="tag">React Native</span><span class="tag">Expo</span><span class="tag">TypeScript</span><span class="tag">Git &amp; GitHub</span><span class="tag">VS Code</span><span class="tag">XAMPP</span></div></div>
+    <div class="skillbox"><h3>🤖 Other</h3><div class="tags"><span class="tag">Robotics</span><span class="tag">Hosting &amp; deployment</span><span class="tag">UI Design</span><span class="tag">Presentations</span><span class="tag">Problem solving</span></div></div>
+  </div>
+</section>
+
+<section id="playground">
+  <div class="play reveal">
+    <span class="kicker">take a break, play a little</span>
+    <h2>Playground</h2>
+    <p class="sub" style="margin-bottom:24px">A silly corner of this site. It serves no purpose, and that's the point.</p>
+    <div class="play-grid">
+      <div class="toy">
+        <h3>🚫 The forbidden button</h3><p>Seriously, don't press it. Nothing will happen, promise.</p>
+        <div class="grow"><div id="counter">0</div><p id="counterMsg" style="margin-top:8px">still 0. good, keep holding back.</p></div>
+        <button class="bigbtn" id="dontBtn">Don't press it</button>
+      </div>
+      <div class="toy">
+        <h3>🎨 Random palette</h3><p>For when you're stuck picking colors. Click a color to copy its hex.</p>
+        <div class="grow"><div class="palette" id="palette"></div><div id="hexout">click a color to copy</div></div>
+        <button class="bigbtn" id="paletteBtn" style="background:var(--blue);box-shadow:0 8px 20px rgba(47,125,225,.4)">Shuffle again</button>
+      </div>
+      <div class="toy">
+        <h3>🎹 Mini piano</h3><p>Five notes, a million possible sad songs.</p>
+        <div class="grow"><div class="keys" id="keys"></div></div>
+        <p style="margin:14px 0 0">tip: press them left to right, like a nursery rhyme intro.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="reveal">
+    <span class="kicker">have an idea? a project? or just want to say hi?</span>
+    <h2>Let's build<br>something <em>fun.</em></h2>
+    <div class="emailrow">
+      <a class="btn primary" href="mailto:andimardiansa29@gmail.com">✉️ andimardiansa29@gmail.com</a>
+      <button class="btn ghost" id="copyEmail">Copy email</button>
+    </div>
+    <div class="socials">
+      <a class="social" href="https://github.com/AndiMardiansa" target="_blank" rel="noopener">🐙 GitHub</a>
+      <a class="social" href="https://www.instagram.com/andimardiansa" target="_blank" rel="noopener">📸 Instagram</a>
+      <a class="social" href="https://www.linkedin.com/in/andi-mardiansa-90661532b" target="_blank" rel="noopener">💼 LinkedIn</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap foot">
+  <span>© 2026 Andi Mardiansa · Yogyakarta</span>
+  <span class="hand" style="font-size:22px;color:var(--orange)">built with ☕ and curiosity</span>
+</div></footer>
+</div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet">
+    <div class="sheet-head" id="sheetHead">
+      <h3 id="sheetTitle"></h3>
+      <button class="close" id="closeBtn" aria-label="Close">✕</button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+
+<script src="assets/js/script.js"></script>
+</body>
+</html>
