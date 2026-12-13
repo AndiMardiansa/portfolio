@@ -58,6 +58,7 @@ then open http://localhost:8000
 │   ├── css/
 │   │   └── style.css     # all styling
 │   ├── js/
+│   │   ├── theme.js      # boot script: default theme by local time (loads in <head>)
 │   │   └── script.js     # interactions, carousel, music player
 │   └── img/              # photos & project screenshots
 │       ├── avatar.jpg

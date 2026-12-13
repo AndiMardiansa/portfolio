@@ -1,41 +1,41 @@
 /* ---------- data ---------- */
 var PROJECTS=[
-{id:"labcraft",img:"assets/img/project-labcraft.jpg",alt:"LabCraft homepage after login — the automatic practicum report generator for LabTIF UAD",title:"LabCraft",cls:"t-lab",tagline:"A practicum report generator my classmates actually use.",
+ {id:"labcraft",img:"assets/img/project-labcraft.jpg",alt:"LabCraft homepage after login — the automatic practicum report generator for LabTIF UAD",title:"LabCraft",cls:"t-lab",tagline:"A practicum report generator my classmates actually use.",
   tags:["Python","SQLite","Live"],
   meta:[["Role","Solo builder"],["Status","Live & in use"],["Year","2026"]],
   problem:"Every week, Informatics students have to write practicum reports in the same format, over and over. Doing it manually is slow and the formatting is easy to get wrong.",
   built:"LabCraft is a web wizard: pick the practicum and its schedule slot, fill in your data, and a clean, ready-to-submit report is generated for you. It has an admin panel, saved drafts, and schedule slots for each practicum (Data Structures, Databases, Data Communication & Computer Networks, Statistics).",
   points:["A step-by-step wizard so no section gets skipped","Saved drafts you can pick up anytime","SQLite in WAL mode so it stays fast under shared use","An admin panel for managing access"],
   link:"https://andimardiansa.pythonanywhere.com",linkLabel:"Open LabCraft ↗"},
-{id:"pos",title:"POS-Offline",cls:"t-pos",tagline:"An offline point-of-sale app for small businesses — it works without internet.",
+ {id:"pos",title:"POS-Offline",cls:"t-pos",tagline:"An offline point-of-sale app for small businesses — it works without internet.",
   tags:["React Native","TypeScript","Expo"],
   meta:[["Role","Solo builder"],["Status","Open source"],["Year","2026"]],
   problem:"Many small businesses have unstable internet connections but still need a digital cash register. Most point-of-sale apps require being online.",
   built:"POS-Offline is a point-of-sale app built with Expo / React Native + TypeScript that works fully offline: data is stored locally in SQLite, with static QRIS payments, 58mm Bluetooth receipt printing, sales reports, and CSV export.",
   points:["100% offline — local data via expo-sqlite","Static QRIS for cashless payments","58mm Bluetooth receipt printing","Reports and CSV export for bookkeeping"],
   link:"https://github.com/AndiMardiansa/POS-Offline",linkLabel:"View on GitHub ↗"},
-{id:"ppdb",img:"assets/img/project-ppdb.jpg",alt:"PPDB App homepage for SMK Negeri 3 Palu — new student admissions",title:"PPDB App",cls:"t-ppdb",tagline:"A new student admissions system for SMK Negeri 3 Palu.",
+ {id:"ppdb",img:"assets/img/project-ppdb.jpg",alt:"PPDB App homepage for SMK Negeri 3 Palu — new student admissions",title:"PPDB App",cls:"t-ppdb",tagline:"A new student admissions system for SMK Negeri 3 Palu.",
   tags:["Laravel 12","MySQL","Live"],
   meta:[["Role","Solo builder"],["Status","Live"],["Year","2026"]],
   problem:"Manual new student admissions (PPDB) mean long queues and applicant data that is hard to manage. The school needed an online system so prospective students can register from anywhere.",
   built:"The PPDB App is built on Laravel 12 + MySQL: prospective students register and fill in the admission form online, while the school admin manages applicant data from a dashboard. It is deployed with SSL and publicly accessible.",
   points:["Online registration and admission forms","An admin dashboard for applicant data","Laravel 12 + MySQL, with a clean modern-framework structure","Live with SSL on a public subdomain"],
   link:"https://ppdb-smkn3palu.wuaze.com",linkLabel:"Open the PPDB App ↗"},
-{id:"checker",img:"assets/img/project-laprak-checker.jpg",alt:"laprak-checker dashboard after login — practicum report review statistics",title:"laprak-checker",cls:"t-check",tagline:"A tool for practicum assistants to review and grade student reports.",
+ {id:"checker",img:"assets/img/project-laprak-checker.jpg",alt:"laprak-checker dashboard after login — practicum report review statistics",title:"laprak-checker",cls:"t-check",tagline:"A tool for practicum assistants to review and grade student reports.",
   tags:["PHP","MySQL","Live"],
   meta:[["Role","Solo builder"],["Status","Live & in use"],["Year","2026"]],
   problem:"Practicum assistants have to review dozens of reports every week. With manual records, grades and revision notes easily get lost — and students have no idea whether their report has been checked yet.",
   built:"laprak-checker is a web app for assistants: log in with an assistant account, review incoming reports, and give grades and revision notes — all recorded neatly in one place. The layout is responsive, so it works well on a phone in the lab.",
   points:["Assistant accounts with individual profiles","Grades and revision notes recorded per report","A responsive UI, comfortable on phone and laptop","Deployed and used for practicums"],
   link:"https://laprak-checker.wuaze.com",linkLabel:"Open laprak-checker ↗"},
-{id:"trekkit",img:"assets/img/project-trekkit.jpg",alt:"TrekKit homepage after login — camping gear rental with the full catalog",title:"TrekKit",cls:"t-trek",tagline:"A camping gear rental system — catalog, cart, and reservations.",
+ {id:"trekkit",img:"assets/img/project-trekkit.jpg",alt:"TrekKit homepage after login — camping gear rental with the full catalog",title:"TrekKit",cls:"t-trek",tagline:"A camping gear rental system — catalog, cart, and reservations.",
   tags:["PHP native","MySQL","Live"],
   meta:[["Role","Solo builder"],["Status","Live"],["Year","2026"]],
   problem:"Camping gear rental shops usually track stock and reservations by hand. TrekKit digitizes that: customers browse the catalog, add gear to a cart, and reserve it — while the admin manages gear and stock from a dashboard.",
   built:"Built with native PHP (PDO) + MySQL, no framework, to really understand the foundations. The catalog now holds 18 items across 6 categories, complete with photos, daily prices, and availability status.",
   points:["An 18-item catalog with category filters","Cart and reservations with user accounts","An admin dashboard for gear and stock","Deployed and publicly accessible"],
   link:"https://trekkit-rental.wuaze.com",linkLabel:"Open TrekKit ↗"},
-{id:"twibbon",img:"assets/img/project-twibbon.jpg",alt:"Twibbon Generator MENARIK Season 5 — photo upload with live preview",title:"Twibbon Generator",cls:"t-twibbon",tagline:"Make your own twibbon: upload a photo, fit the frame, download. Done.",
+ {id:"twibbon",img:"assets/img/project-twibbon.jpg",alt:"Twibbon Generator MENARIK Season 5 — photo upload with live preview",title:"Twibbon Generator",cls:"t-twibbon",tagline:"Make your own twibbon: upload a photo, fit the frame, download. Done.",
   tags:["JavaScript","Canvas","Open source"],
   meta:[["Role","Solo builder"],["Status","Open source"],["Year","2026"]],
   problem:"At every campus event or campaign, everyone is asked to post a twibbon — but fitting a photo into a frame manually is a hassle, especially for people who do not use design apps.",
@@ -132,24 +132,29 @@ for(var i=0;i<240;i++){
 }
 stars.innerHTML=sh;
 
-/* ---------- theme ---------- */
+/* ---------- theme ----------
+   Default follows the visitor's local time (light 06:00–17:59, dark
+   otherwise), set early in <head>. The toggle overrides it manually;
+   once overridden, the clock no longer changes the theme. */
 var themeBtn=document.getElementById("themeBtn");
 var themeManual=false;
+function darkForNow(){var h=new Date().getHours();return h<6||h>=18;}
 function setTheme(dark){
  document.documentElement.setAttribute("data-theme",dark?"dark":"light");
  themeBtn.textContent=dark?"☾":"☀";
+ themeBtn.setAttribute("aria-pressed",dark?"true":"false");
+ themeBtn.setAttribute("aria-label",dark?"Switch to day mode":"Switch to night mode");
 }
-function themeByHour(){
- var h=new Date().getHours();
- return h>=6&&h<18?false:true;
-}
-function applyAutoTheme(){ if(!themeManual) setTheme(themeByHour()); }
-applyAutoTheme();
-setInterval(applyAutoTheme,60000);
+setTheme(document.documentElement.getAttribute("data-theme")==="dark");
 themeBtn.addEventListener("click",function(){
  themeManual=true;
  setTheme(document.documentElement.getAttribute("data-theme")!=="dark");
 });
+/* If the visitor hasn't toggled manually, follow the clock across the
+   06:00 / 18:00 boundary while the page stays open. */
+setInterval(function(){
+ if(!themeManual)setTheme(darkForNow());
+},60000);
 
 /* ---------- hamburger menu ---------- */
 var menuBtn=document.getElementById("menuBtn"),menuBackdrop=document.getElementById("menuBackdrop");
@@ -480,12 +485,15 @@ document.getElementById("copyEmail").addEventListener("click",function(){
 
  document.getElementById("carPrev").addEventListener("click",function(){goTo(idx-1);});
  document.getElementById("carNext").addEventListener("click",function(){goTo(idx+1);});
- pauseBtn.textContent=userPaused?"▶":"⏸";
- pauseBtn.setAttribute("aria-label",userPaused?"Play autoplay":"Pause autoplay");
+ function syncPauseBtn(){
+  pauseBtn.classList.toggle("is-paused",userPaused);
+  pauseBtn.setAttribute("aria-label",userPaused?"Play autoplay":"Pause autoplay");
+  pauseBtn.setAttribute("aria-pressed",userPaused?"true":"false");
+ }
+ syncPauseBtn();
  pauseBtn.addEventListener("click",function(){
   userPaused=!userPaused;
-  pauseBtn.textContent=userPaused?"▶":"⏸";
-  pauseBtn.setAttribute("aria-label",userPaused?"Play autoplay":"Pause autoplay");
+  syncPauseBtn();
   if(userPaused)stopClock(); else startClock();
  });
  carousel.addEventListener("mouseenter",function(){setReason("hover",true);});
