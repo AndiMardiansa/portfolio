@@ -1,11 +1,6 @@
 /* ---------- data ---------- */
 var PROJECTS=[
  {id:"labcraft",img:"assets/img/project-labcraft.jpg",alt:"LabCraft homepage after login — the automatic practicum report generator for LabTIF UAD",title:"LabCraft",cls:"t-lab",tagline:"A practicum report generator my classmates actually use.",
-  tags:["Python","SQLite","Live"],
-  meta:[["Role","Solo builder"],["Status","Live & in use"],["Year","2026"]],
-  problem:"Every week, Informatics students have to write practicum reports in the same format, over and over. Doing it manually is slow and the formatting is easy to get wrong.",
-  built:"LabCraft is a web wizard: pick the practicum and its schedule slot, fill in your data, and a clean, ready-to-submit report is generated for you. It has an admin panel, saved drafts, and schedule slots for each practicum (Data Structures, Databases, Data Communication & Computer Networks, Statistics).",
-  points:["A step-by-step wizard so no section gets skipped","Saved drafts you can pick up anytime","SQLite in WAL mode so it stays fast under shared use","An admin panel for managing access"],
   gallery:[
    ["assets/img/labcraft-hero.png","Homepage — hero"],
    ["assets/img/labcraft-wizard-1.png","Wizard — Step 1: Module & Profile"],
@@ -34,6 +29,11 @@ var PROJECTS=[
    ["assets/img/labcraft-login-m.png","Sign in (mobile)"],
    ["assets/img/labcraft-signup-m.png","Sign up (mobile)"]
   ],
+  tags:["Python","SQLite","Live"],
+  meta:[["Role","Solo builder"],["Status","Live & in use"],["Year","2026"]],
+  problem:"Every week, Informatics students have to write practicum reports in the same format, over and over. Doing it manually is slow and the formatting is easy to get wrong.",
+  built:"LabCraft is a web wizard: pick the practicum and its schedule slot, fill in your data, and a clean, ready-to-submit report is generated for you. It has an admin panel, saved drafts, and schedule slots for each practicum (Data Structures, Databases, Data Communication & Computer Networks, Statistics).",
+  points:["A step-by-step wizard so no section gets skipped","Saved drafts you can pick up anytime","SQLite in WAL mode so it stays fast under shared use","An admin panel for managing access"],
   link:"https://andimardiansa.pythonanywhere.com",linkLabel:"Open LabCraft ↗"},
  {id:"pos",img:"assets/img/pos-kasir.png",alt:"POS-Offline cashier screen for the Warmindo Anca demo store — warmindo product grid with a cart totaling Rp 16.000",title:"POS-Offline",cls:"t-pos",tagline:"An offline point-of-sale app for small businesses — it works without internet.",
   gallery:[
@@ -101,12 +101,20 @@ function mockHTML(c1,c2){return '<div class="mock"><div class="bar"><i style="ba
  '<div class="row"><div class="chipbox" style="background:'+c1+'"></div><div class="chipbox" style="background:'+c2+'"></div><div class="chipbox" style="background:#eef3fb"></div></div></div>';}
 var MOCKS=[["#bcd9fb","#ffe3d3"],["#ffd9c4","#dbeafe"],["#c4e0fb","#ecd9fb"],["#c9d4fb","#d3f0fb"],["#e3d9fb","#ffd9e8"],["#bdeed6","#fff0c9"],["#ffe9c4","#ffd9e8"]];
 document.getElementById("workGrid").innerHTML=PROJECTS.map(function(p,i){
- return '<button class="proj reveal" data-id="'+p.id+'" aria-haspopup="dialog">'+
-  (p.img?'<div class="thumb shot"><img src="'+p.img+'" alt="'+p.alt+'" loading="lazy"></div>'
-        :'<div class="thumb '+p.cls+'">'+mockHTML(MOCKS[i][0],MOCKS[i][1])+'</div>')+
-  '<div class="proj-body"><h3>'+p.title+'</h3><p>'+p.tagline+'</p>'+
-  '<div class="tags">'+p.tags.map(function(t){return '<span class="tag">'+t+'</span>';}).join("")+'</div>'+
-  '<div class="open-hint">Read the case study →</div></div></button>';
+ /* address bar shows the project's real address: its live site, or the
+    repo when there is no live deployment */
+ var addr=p.link.replace(/^https?:\/\//,"");
+ return '<button class="proj reveal" data-id="'+p.id+'" aria-haspopup="dialog" aria-label="'+p.title+' — read the case study">'+
+  '<span class="proj-index" aria-hidden="true">0'+(i+1)+'</span>'+
+  '<span class="browser">'+
+   '<span class="browser-bar" aria-hidden="true"><span class="browser-dots"><i></i><i></i><i></i></span>'+
+   '<span class="browser-url">'+addr+'</span></span>'+
+   (p.img?'<span class="thumb shot"><img src="'+p.img+'" alt="'+p.alt+'" loading="lazy"></span>'
+         :'<span class="thumb '+p.cls+'">'+mockHTML(MOCKS[i][0],MOCKS[i][1])+'</span>')+
+  '</span>'+
+  '<span class="proj-body"><h3>'+p.title+'</h3><p>'+p.tagline+'</p>'+
+  '<span class="tags">'+p.tags.map(function(t){return '<span class="tag">'+t+'</span>';}).join("")+'</span>'+
+  '<span class="open-hint">Read the case study <span class="arr">→</span></span></span></button>';
 }).join("");
 
 /* ---------- modal ---------- */
@@ -122,20 +130,24 @@ function openProject(id){
   '<h4>The problem</h4><p>'+p.problem+'</p>'+
   '<h4>What I built</h4><p>'+p.built+'</p>'+
   '<h4>Highlights</h4><ul>'+p.points.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul>'+
-  (p.gallery?'<h4>Screenshots</h4><div class="gal" role="region" aria-roledescription="carousel" aria-label="Screenshots">'+
-   '<div class="gal-stage"><button class="gal-view" aria-label="View larger"><img id="galImg" src="'+p.gallery[0][0]+'" alt="'+p.title+' — '+p.gallery[0][1]+'"></button>'+
-   '<button class="gal-btn gal-prev" aria-label="Previous screenshot">‹</button>'+
-   '<button class="gal-btn gal-next" aria-label="Next screenshot">›</button>'+
-   '<span class="gal-count" id="galCount">1 / '+p.gallery.length+'</span></div>'+
-   '<p class="gal-cap" id="galCap">'+p.gallery[0][1]+'</p>'+
-   '<div class="gal-thumbs">'+p.gallery.map(function(g,i){
-    return '<button class="gal-thumb'+(i===0?' on':'')+'" data-shot="'+i+'" aria-label="'+g[1]+'"><img src="'+g[0]+'" alt="" loading="lazy"></button>';
-   }).join("")+'</div></div>':"")+
+  (p.gallery?'<h4>Screenshots</h4>'+
+   '<div class="shot-carousel" role="region" aria-roledescription="carousel" aria-label="'+p.title+' screenshots">'+
+    '<div class="shot-stage" id="shotStage">'+
+     '<button class="shot-main" id="shotMain" aria-label="View larger: '+p.gallery[0][1]+'">'+
+      '<img id="shotImg" src="'+p.gallery[0][0]+'" alt="'+p.title+' — '+p.gallery[0][1]+'"></button>'+
+     '<span class="car-count shot-count" id="shotCount">1 / '+p.gallery.length+'</span>'+
+     '<button class="car-btn car-prev" id="shotPrev" aria-label="Previous screenshot">‹</button>'+
+     '<button class="car-btn car-next" id="shotNext" aria-label="Next screenshot">›</button>'+
+    '</div>'+
+    '<p class="shot-cap" id="shotCap" aria-live="polite">'+p.gallery[0][1]+'</p>'+
+    '<div class="shot-thumbs" id="shotThumbs">'+p.gallery.map(function(g,i){
+      return '<button class="shot-thumb'+(i===0?" active":"")+'" data-shot="'+i+'" aria-label="View screenshot '+(i+1)+' of '+p.gallery.length+': '+g[1]+'">'+
+       '<img src="'+g[0]+'" alt="" loading="lazy"></button>';
+     }).join("")+'</div>'+
+   '</div>':"")+
   '<div class="tags" style="margin:22px 0">'+p.tags.map(function(t){return '<span class="tag">'+t+'</span>';}).join("")+'</div>'+
   '<a class="btn primary" href="'+p.link+'" target="_blank" rel="noopener">'+p.linkLabel+'</a>';
- galShots=p.gallery||[]; galIdx=0;
- var gstage=document.querySelector(".gal-stage");
- if(gstage){var gtx=0;gstage.addEventListener("touchstart",function(e){gtx=e.touches[0].clientX;},{passive:true});gstage.addEventListener("touchend",function(e){var dx=e.changedTouches[0].clientX-gtx;if(Math.abs(dx)>40)galShow(galIdx+(dx<0?1:-1));},{passive:true});}
+ initShotCarousel(p);
  overlay.classList.add("open"); document.body.style.overflow="hidden";
  document.getElementById("closeBtn").focus();
 }
@@ -146,40 +158,78 @@ document.getElementById("workGrid").addEventListener("click",function(e){
 document.getElementById("closeBtn").addEventListener("click",closeModal);
 overlay.addEventListener("click",function(e){if(e.target===overlay)closeModal();});
 
-/* ---------- modal screenshot carousel ---------- */
-var galShots=[],galIdx=0;
-function galShow(i){
- if(!galShots.length)return;
- galIdx=(i+galShots.length)%galShots.length;
- var img=document.getElementById("galImg"),cap=document.getElementById("galCap"),cnt=document.getElementById("galCount");
- if(!img)return;
- img.src=galShots[galIdx][0];
- img.alt=(currentProject?currentProject.title:"")+" — "+galShots[galIdx][1];
- if(cap)cap.textContent=galShots[galIdx][1];
- if(cnt)cnt.textContent=(galIdx+1)+" / "+galShots.length;
- Array.prototype.forEach.call(document.querySelectorAll(".gal-thumb"),function(t,j){t.classList.toggle("on",j===galIdx);});
- var on=document.querySelector(".gal-thumb.on");
- if(on&&on.scrollIntoView)on.scrollIntoView({block:"nearest",inline:"nearest"});
-}
-
 /* ---------- screenshot lightbox ---------- */
 var lightbox=document.getElementById("lightbox"),lbImg=document.getElementById("lbImg"),
     lbCap=document.getElementById("lbCap"),lbShots=[],lbIdx=0;
 function showShot(i){
  lbIdx=(i+lbShots.length)%lbShots.length;
  lbImg.src=lbShots[lbIdx][0];
- lbImg.alt=(currentProject?currentProject.title:"")+" — "+lbShots[lbIdx][1];
+ lbImg.alt=(currentProject?currentProject.title:"Screenshot")+" — "+lbShots[lbIdx][1];
  lbCap.textContent=lbShots[lbIdx][1]+"  ·  "+(lbIdx+1)+" / "+lbShots.length;
 }
 function openLightbox(shots,i){lbShots=shots;showShot(i);lightbox.classList.add("open");
  document.getElementById("lbClose").focus();}
 function closeLightbox(){lightbox.classList.remove("open");lbImg.removeAttribute("src");}
-document.getElementById("sheetBody").addEventListener("click",function(e){
- var v=e.target.closest(".gal-view"); if(v&&currentProject&&currentProject.gallery){openLightbox(currentProject.gallery,galIdx);return;}
- var t=e.target.closest(".gal-thumb"); if(t){galShow(parseInt(t.dataset.shot,10));return;}
- var p=e.target.closest(".gal-prev"); if(p){galShow(galIdx-1);return;}
- var n=e.target.closest(".gal-next"); if(n){galShow(galIdx+1);return;}
-});
+/* ---------- screenshot carousel (project modal) ----------
+   Manual only, no autoplay: arrows on desktop, swipe on touch,
+   thumbnail strip to jump. Tapping the stage opens the lightbox. */
+var gal=null;
+function goShot(n){
+ if(!gal)return;
+ var shots=gal.shots;
+ gal.idx=(n+shots.length)%shots.length;
+ var g=shots[gal.idx];
+ gal.img.classList.remove("swap"); void gal.img.offsetWidth;
+ gal.img.src=g[0];
+ gal.img.alt=(currentProject?currentProject.title:"Screenshot")+" — "+g[1];
+ gal.img.classList.add("swap");
+ gal.main.setAttribute("aria-label","View larger: "+g[1]);
+ gal.count.textContent=(gal.idx+1)+" / "+shots.length;
+ gal.cap.textContent=g[1];
+ gal.thumbs.forEach(function(b,i){b.classList.toggle("active",i===gal.idx);});
+ var btn=gal.thumbs[gal.idx];
+ var delta=btn.getBoundingClientRect().left-gal.strip.getBoundingClientRect().left
+  -(gal.strip.clientWidth-btn.clientWidth)/2;
+ gal.strip.scrollBy({left:delta,behavior:reducedMotion?"auto":"smooth"});
+ /* preload the neighbours so prev/next feels instant */
+ [gal.idx-1,gal.idx+1].forEach(function(i){
+  var pre=new Image(); pre.src=shots[(i+shots.length)%shots.length][0];
+ });
+}
+function initShotCarousel(p){
+ gal=null;
+ if(!p.gallery)return;
+ var strip=document.getElementById("shotThumbs");
+ gal={shots:p.gallery,idx:0,
+  img:document.getElementById("shotImg"),
+  main:document.getElementById("shotMain"),
+  cap:document.getElementById("shotCap"),
+  count:document.getElementById("shotCount"),
+  strip:strip,
+  thumbs:Array.prototype.slice.call(strip.children),
+  suppressClickUntil:0};
+ document.getElementById("shotPrev").addEventListener("click",function(){goShot(gal.idx-1);});
+ document.getElementById("shotNext").addEventListener("click",function(){goShot(gal.idx+1);});
+ gal.main.addEventListener("click",function(){
+  if(Date.now()<gal.suppressClickUntil)return; /* that was a swipe, not a tap */
+  openLightbox(gal.shots,gal.idx);
+ });
+ strip.addEventListener("click",function(e){
+  var b=e.target.closest(".shot-thumb"); if(b)goShot(parseInt(b.dataset.shot,10));
+ });
+ var touchX=null;
+ var stage=document.getElementById("shotStage");
+ stage.addEventListener("touchstart",function(e){touchX=e.touches[0].clientX;},{passive:true});
+ stage.addEventListener("touchend",function(e){
+  if(touchX===null)return;
+  var dx=e.changedTouches[0].clientX-touchX; touchX=null;
+  if(Math.abs(dx)>42){
+   gal.suppressClickUntil=Date.now()+400;
+   goShot(gal.idx+(dx<0?1:-1));
+  }
+ },{passive:true});
+ goShot(0);
+}
 document.getElementById("lbClose").addEventListener("click",closeLightbox);
 document.getElementById("lbPrev").addEventListener("click",function(){showShot(lbIdx-1);});
 document.getElementById("lbNext").addEventListener("click",function(){showShot(lbIdx+1);});
@@ -189,9 +239,11 @@ document.addEventListener("keydown",function(e){
   if(e.key==="Escape")closeLightbox();
   else if(e.key==="ArrowLeft")showShot(lbIdx-1);
   else if(e.key==="ArrowRight")showShot(lbIdx+1);
- }else if(e.key==="Escape")closeModal();
- else if(e.key==="ArrowLeft"&&overlay.classList.contains("open"))galShow(galIdx-1);
- else if(e.key==="ArrowRight"&&overlay.classList.contains("open"))galShow(galIdx+1);
+ }else if(overlay.classList.contains("open")){
+  if(e.key==="Escape")closeModal();
+  else if(gal&&e.key==="ArrowLeft"){e.preventDefault();goShot(gal.idx-1);}
+  else if(gal&&e.key==="ArrowRight"){e.preventDefault();goShot(gal.idx+1);}
+ }
 });
 
 /* ---------- hero title: split into letters for the per-letter hover ---------- */

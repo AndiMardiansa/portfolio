@@ -232,15 +232,54 @@ section{padding:84px 0 20px;scroll-margin-top:76px}
 section h2{font-size:clamp(38px,6vw,60px);margin:4px 0 14px}
 .sub{color:var(--muted);font-size:17px;line-height:1.65;max-width:640px;margin:0 0 36px}
 
-/* WORK */
-.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.proj{background:var(--card);border:1.5px solid var(--line);border-radius:28px;overflow:hidden;text-align:left;
-  padding:0;color:var(--ink);box-shadow:0 8px 24px rgba(23,35,59,.07);transition:transform .2s,box-shadow .2s;width:100%}
-.proj:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:var(--shadow)}
-.thumb{height:200px;position:relative;overflow:hidden;padding:22px}
-.thumb.shot{padding:0;background:var(--bg2)}
-.thumb.shot img{width:100%;height:100%;object-fit:cover;object-position:top center}
-.thumb .mock{background:rgba(255,255,255,.94);border-radius:14px;padding:14px;height:100%;box-shadow:0 12px 28px rgba(0,0,0,.16)}
+/* WORK — each project is a slightly crooked browser window pinned to the
+   page: traffic-light dots + its real address in the chrome bar, a big
+   outlined index number over one corner, a sticker title overlapping the
+   frame's bottom edge, and a hard colourful offset shadow in the
+   project's own accent. Hover straightens and lifts the window. */
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 28px;padding-top:8px}
+.proj{--accent:var(--blue);--tilt:-1.5deg;position:relative;background:transparent;border:0;
+  overflow:visible;text-align:left;padding:18px 4px 10px;color:var(--ink);width:100%;
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.proj:nth-child(2){--accent:var(--orange)}
+.proj:nth-child(3){--accent:#8b5cf6}
+.proj:nth-child(4){--accent:#4db8e8}
+.proj:nth-child(5){--accent:var(--pink)}
+.proj:nth-child(6){--accent:var(--green)}
+.proj:nth-child(7){--accent:#f5a623}
+.proj:nth-child(even){--tilt:1.5deg}
+/* dotted paper peeking out behind the window, bottom-right */
+.proj::before{content:"";position:absolute;z-index:0;right:-4px;top:56px;width:52%;height:190px;
+  background-image:radial-gradient(circle,var(--accent) 1.7px,transparent 1.8px);
+  background-size:15px 15px;opacity:.32;pointer-events:none}
+.proj:focus-visible{outline:3px solid var(--yellow);outline-offset:6px;border-radius:26px}
+.proj-index{position:absolute;z-index:3;top:-10px;right:0;pointer-events:none;
+  font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;
+  font-size:68px;line-height:1;letter-spacing:-.03em;color:transparent;
+  -webkit-text-stroke:1.7px var(--accent);transform:rotate(4deg)}
+@supports not (-webkit-text-stroke:1px black){.proj-index{color:var(--accent);opacity:.3}}
+.browser{display:block;position:relative;z-index:1;background:var(--card);
+  border:1.5px solid var(--line);border-radius:20px;overflow:hidden;
+  transform:rotate(var(--tilt));box-shadow:7px 7px 0 var(--accent);
+  transition:transform .35s cubic-bezier(.22,.61,.21,1),box-shadow .35s ease}
+.proj:hover .browser,.proj:focus-visible .browser{transform:rotate(0deg) translateY(-6px);
+  box-shadow:12px 14px 0 var(--accent),0 26px 42px rgba(18,30,55,.18)}
+.browser-bar{display:flex;align-items:center;gap:12px;padding:10px 14px;
+  background:var(--card);border-bottom:1.5px solid var(--line)}
+.browser-dots{display:flex;gap:6px;flex:none}
+.browser-dots i{width:10px;height:10px;border-radius:50%}
+.browser-dots i:nth-child(1){background:#ff6b6b}
+.browser-dots i:nth-child(2){background:#ffd84d}
+.browser-dots i:nth-child(3){background:#2fbf8f}
+.browser-url{flex:1;min-width:0;font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11px;line-height:1.5;color:var(--muted);background:var(--bg2);
+  border:1px solid var(--line);border-radius:999px;padding:4px 12px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thumb{display:block;height:240px;position:relative;overflow:hidden;background:var(--bg2)}
+.thumb.shot img{width:100%;height:100%;object-fit:cover;object-position:50% 0;
+  transform:scale(1.01);transition:transform .55s cubic-bezier(.22,.61,.21,1)}
+.proj:hover .thumb.shot img,.proj:focus-visible .thumb.shot img{transform:scale(1.08)}
+.thumb .mock{background:rgba(255,255,255,.94);border-radius:14px;padding:14px;margin:22px;height:calc(100% - 44px);box-shadow:0 12px 28px rgba(0,0,0,.16)}
 .mock .bar{display:flex;gap:6px;margin-bottom:12px}.mock .bar i{width:10px;height:10px;border-radius:50%}
 .skel{height:10px;border-radius:6px;background:#dbe6f5;margin:9px 0}
 .skel.short{width:55%}.skel.mid{width:78%}
@@ -252,14 +291,44 @@ section h2{font-size:clamp(38px,6vw,60px);margin:4px 0 14px}
 .t-ppdb{background:linear-gradient(135deg,#2743c7,#4db8e8)}
 .t-twibbon{background:linear-gradient(135deg,#f5a623,#ff6b9d)}
 .t-sikeu{background:linear-gradient(135deg,#0a84ff,#bf5af2)}
-.proj-body{padding:22px}
-.proj{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
-.proj-body h3{margin:0 0 8px;font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:26px;line-height:1.12;letter-spacing:-.01em}
-.proj-body p{margin:0;color:var(--muted);line-height:1.6;font-size:15px;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.proj-body{display:block;position:relative;z-index:2;margin-top:-25px;padding:0 16px}
+.proj-body h3{display:inline-block;margin:0;background:var(--card);color:var(--ink);
+  border:1.5px solid var(--ink);border-radius:14px;padding:5px 15px 8px;
+  box-shadow:4px 4px 0 var(--accent);transform:rotate(-1.2deg);
+  font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:27px;
+  line-height:1.12;letter-spacing:-.01em}
+.proj:nth-child(even) .proj-body h3{transform:rotate(1.2deg)}
+.proj-body p{margin:17px 2px 0;color:var(--muted);line-height:1.62;font-size:15px}
 .tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}
 .tag{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:12px;font-weight:800;background:var(--bg2);border:1px solid var(--line);padding:5px 11px;border-radius:999px}
-.open-hint{margin-top:18px;font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:800;font-size:14px;color:var(--blue)}
-[data-theme="dark"] .open-hint{color:var(--yellow)}
+.proj .tags{margin:16px 2px 0}
+.proj .tag{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;font-weight:600;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted);background:transparent;
+  border:1.5px solid var(--line);padding:5px 10px}
+.open-hint{display:block;margin:19px 2px 0;font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-weight:600;font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink);
+  text-decoration:underline wavy var(--accent) 1.6px;text-underline-offset:7px}
+.open-hint .arr{display:inline-block;transition:transform .25s ease}
+.proj:hover .open-hint .arr,.proj:focus-visible .open-hint .arr{transform:translateX(5px)}
+/* touch / narrow screens: window sits straight and full-width, number and
+   sticker title still overlap the frame */
+@media(hover:none) and (pointer:coarse){
+  .browser{transform:none}
+  .proj:hover .browser{transform:none}
+}
+@media(max-width:880px){
+  .work-grid{gap:46px}
+  .proj{padding-top:16px}
+  .browser{transform:none;box-shadow:6px 6px 0 var(--accent)}
+  .thumb{height:252px}
+  .proj-index{font-size:56px;top:-8px;right:2px}
+  .proj-body{margin-top:-23px;padding:0 14px}
+  .proj-body h3{font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){
+  .browser{transform:none}
+  .thumb.shot img{transform:none}
+}
 
 .more{margin-top:26px;background:var(--card);border:1.5px solid var(--line);border-radius:28px;overflow:hidden}
 .more a{display:flex;align-items:center;gap:18px;padding:22px 26px;text-decoration:none;border-bottom:1px solid var(--line);transition:background .15s}
@@ -418,25 +487,25 @@ footer{border-top:1.5px solid var(--line);padding:28px 0 44px;color:var(--muted)
 .meta small{display:block;color:var(--muted);font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.12em}
 .meta b{font-size:15px}
 
-/* CASE-STUDY GALLERY CAROUSEL + LIGHTBOX */
-.gal{margin:14px 0 6px}
-.gal-stage{position:relative;border-radius:20px;overflow:hidden;border:1.5px solid var(--line);background:#0d1526}
-.gal-view{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
-.gal-view img{display:block;width:100%;max-height:68vh;object-fit:contain;margin:0 auto}
-.gal-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;
-  border:1.5px solid rgba(255,255,255,.4);background:rgba(10,16,30,.55);color:#fff;font-size:26px;line-height:1;
-  cursor:pointer;backdrop-filter:blur(4px)}
-.gal-btn:hover{background:var(--yellow);color:#17233b;border-color:var(--yellow)}
-.gal-prev{left:12px}.gal-next{right:12px}
-.gal-count{position:absolute;top:12px;right:12px;z-index:2;background:rgba(10,16,30,.62);color:#fff;font-weight:800;
-  font-size:12px;padding:7px 12px;border-radius:999px;font-family:"IBM Plex Mono",ui-monospace,monospace;backdrop-filter:blur(6px);pointer-events:none}
-.gal-cap{margin:10px 2px 0;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;color:var(--muted)}
-.gal-thumbs{display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding-bottom:4px}
-.gal-thumb{flex:0 0 auto;width:72px;height:48px;padding:0;border:2px solid transparent;border-radius:10px;
-  overflow:hidden;cursor:pointer;background:var(--card)}
-.gal-thumb img{display:block;width:100%;height:100%;object-fit:cover}
-.gal-thumb.on{border-color:var(--yellow)}
-@media(hover:none) and (pointer:coarse){.gal-btn{display:none}}
+/* CASE-STUDY SCREENSHOT CAROUSEL + LIGHTBOX — same arrows/counter style
+   as the DARWIS carousel (.car-btn / .car-count, arrows hidden on touch),
+   one screenshot at a time so the modal stays short */
+.shot-carousel{margin:14px 0 6px}
+.shot-stage{position:relative;height:clamp(300px,50vh,500px);background:var(--bg2);
+  border:1.5px solid var(--line);border-radius:20px;overflow:hidden}
+.shot-main{display:block;width:100%;height:100%;padding:0;border:0;background:none}
+.shot-main img{width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.shot-main img.swap{animation:shot-in .3s ease}
+@keyframes shot-in{from{opacity:0;transform:scale(.99)}}
+.shot-count{position:absolute;top:14px;right:14px;z-index:6}
+.shot-cap{margin:10px 2px 0;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12.5px;color:var(--muted)}
+.shot-thumbs{display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding:4px 2px 8px;scrollbar-width:thin}
+.shot-thumb{flex:none;width:78px;height:54px;min-height:0;padding:0;border:3px solid transparent;
+  border-radius:12px;overflow:hidden;background:var(--bg2);opacity:.55;
+  transition:opacity .2s,border-color .2s,transform .2s}
+.shot-thumb img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.shot-thumb:hover{opacity:.85;transform:translateY(-2px)}
+.shot-thumb.active{opacity:1;border-color:var(--yellow)}
 .lightbox{position:fixed;inset:0;z-index:95;background:rgba(10,16,30,.92);display:none;
   flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
 .lightbox.open{display:flex}
@@ -451,8 +520,9 @@ footer{border-top:1.5px solid var(--line);padding:28px 0 44px;color:var(--muted)
 .reveal{transform:translateY(34px) scale(.985);
   transition:transform .8s cubic-bezier(.22,.61,.21,1)}
 .reveal.in{transform:none}
-.proj.reveal.in{transition:transform .2s,box-shadow .2s}
-.proj.reveal.in:hover{transform:translateY(-6px) rotate(-.4deg)}
+/* the card itself stays put once revealed — hover moves the browser
+   window inside it, not the whole card */
+.proj.reveal.in{transition:transform .8s cubic-bezier(.22,.61,.21,1)}
 
 /* CUSTOM CURSOR — small dot with a trailing ring (fine pointers only, enabled by JS) */
 .cursor-dot,.cursor-ring{position:fixed;top:0;left:0;z-index:9999;pointer-events:none;border-radius:50%;
