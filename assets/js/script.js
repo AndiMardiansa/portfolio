@@ -122,13 +122,20 @@ function openProject(id){
   '<h4>The problem</h4><p>'+p.problem+'</p>'+
   '<h4>What I built</h4><p>'+p.built+'</p>'+
   '<h4>Highlights</h4><ul>'+p.points.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul>'+
-  (p.gallery?'<h4>Screenshots</h4><div class="gallery">'+p.gallery.map(function(g,i){
-    return '<figure><button class="shot-btn" data-shot="'+i+'" aria-label="View larger: '+g[1]+'">'+
-     '<img src="'+g[0]+'" alt="POS-Offline — '+g[1]+'" loading="lazy"></button>'+
-     '<figcaption>'+g[1]+'</figcaption></figure>';
-   }).join("")+'</div>':"")+
+  (p.gallery?'<h4>Screenshots</h4><div class="gal" role="region" aria-roledescription="carousel" aria-label="Screenshots">'+
+   '<div class="gal-stage"><button class="gal-view" aria-label="View larger"><img id="galImg" src="'+p.gallery[0][0]+'" alt="'+p.title+' — '+p.gallery[0][1]+'"></button>'+
+   '<button class="gal-btn gal-prev" aria-label="Previous screenshot">‹</button>'+
+   '<button class="gal-btn gal-next" aria-label="Next screenshot">›</button>'+
+   '<span class="gal-count" id="galCount">1 / '+p.gallery.length+'</span></div>'+
+   '<p class="gal-cap" id="galCap">'+p.gallery[0][1]+'</p>'+
+   '<div class="gal-thumbs">'+p.gallery.map(function(g,i){
+    return '<button class="gal-thumb'+(i===0?' on':'')+'" data-shot="'+i+'" aria-label="'+g[1]+'"><img src="'+g[0]+'" alt="" loading="lazy"></button>';
+   }).join("")+'</div></div>':"")+
   '<div class="tags" style="margin:22px 0">'+p.tags.map(function(t){return '<span class="tag">'+t+'</span>';}).join("")+'</div>'+
   '<a class="btn primary" href="'+p.link+'" target="_blank" rel="noopener">'+p.linkLabel+'</a>';
+ galShots=p.gallery||[]; galIdx=0;
+ var gstage=document.querySelector(".gal-stage");
+ if(gstage){var gtx=0;gstage.addEventListener("touchstart",function(e){gtx=e.touches[0].clientX;},{passive:true});gstage.addEventListener("touchend",function(e){var dx=e.changedTouches[0].clientX-gtx;if(Math.abs(dx)>40)galShow(galIdx+(dx<0?1:-1));},{passive:true});}
  overlay.classList.add("open"); document.body.style.overflow="hidden";
  document.getElementById("closeBtn").focus();
 }
@@ -139,22 +146,39 @@ document.getElementById("workGrid").addEventListener("click",function(e){
 document.getElementById("closeBtn").addEventListener("click",closeModal);
 overlay.addEventListener("click",function(e){if(e.target===overlay)closeModal();});
 
+/* ---------- modal screenshot carousel ---------- */
+var galShots=[],galIdx=0;
+function galShow(i){
+ if(!galShots.length)return;
+ galIdx=(i+galShots.length)%galShots.length;
+ var img=document.getElementById("galImg"),cap=document.getElementById("galCap"),cnt=document.getElementById("galCount");
+ if(!img)return;
+ img.src=galShots[galIdx][0];
+ img.alt=(currentProject?currentProject.title:"")+" — "+galShots[galIdx][1];
+ if(cap)cap.textContent=galShots[galIdx][1];
+ if(cnt)cnt.textContent=(galIdx+1)+" / "+galShots.length;
+ Array.prototype.forEach.call(document.querySelectorAll(".gal-thumb"),function(t,j){t.classList.toggle("on",j===galIdx);});
+ var on=document.querySelector(".gal-thumb.on");
+ if(on&&on.scrollIntoView)on.scrollIntoView({block:"nearest",inline:"nearest"});
+}
+
 /* ---------- screenshot lightbox ---------- */
 var lightbox=document.getElementById("lightbox"),lbImg=document.getElementById("lbImg"),
     lbCap=document.getElementById("lbCap"),lbShots=[],lbIdx=0;
 function showShot(i){
  lbIdx=(i+lbShots.length)%lbShots.length;
  lbImg.src=lbShots[lbIdx][0];
- lbImg.alt="POS-Offline — "+lbShots[lbIdx][1];
+ lbImg.alt=(currentProject?currentProject.title:"")+" — "+lbShots[lbIdx][1];
  lbCap.textContent=lbShots[lbIdx][1]+"  ·  "+(lbIdx+1)+" / "+lbShots.length;
 }
 function openLightbox(shots,i){lbShots=shots;showShot(i);lightbox.classList.add("open");
  document.getElementById("lbClose").focus();}
 function closeLightbox(){lightbox.classList.remove("open");lbImg.removeAttribute("src");}
 document.getElementById("sheetBody").addEventListener("click",function(e){
- var b=e.target.closest(".shot-btn"); if(!b)return;
- if(currentProject&&currentProject.gallery)
-  openLightbox(currentProject.gallery,parseInt(b.dataset.shot,10));
+ var v=e.target.closest(".gal-view"); if(v&&currentProject&&currentProject.gallery){openLightbox(currentProject.gallery,galIdx);return;}
+ var t=e.target.closest(".gal-thumb"); if(t){galShow(parseInt(t.dataset.shot,10));return;}
+ var p=e.target.closest(".gal-prev"); if(p){galShow(galIdx-1);return;}
+ var n=e.target.closest(".gal-next"); if(n){galShow(galIdx+1);return;}
 });
 document.getElementById("lbClose").addEventListener("click",closeLightbox);
 document.getElementById("lbPrev").addEventListener("click",function(){showShot(lbIdx-1);});
@@ -166,6 +190,8 @@ document.addEventListener("keydown",function(e){
   else if(e.key==="ArrowLeft")showShot(lbIdx-1);
   else if(e.key==="ArrowRight")showShot(lbIdx+1);
  }else if(e.key==="Escape")closeModal();
+ else if(e.key==="ArrowLeft"&&overlay.classList.contains("open"))galShow(galIdx-1);
+ else if(e.key==="ArrowRight"&&overlay.classList.contains("open"))galShow(galIdx+1);
 });
 
 /* ---------- hero title: split into letters for the per-letter hover ---------- */
