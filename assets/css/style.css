@@ -241,11 +241,13 @@ section h2{font-size:clamp(38px,6vw,60px);margin:4px 0 14px}
 .proj{--accent:var(--blue);--tilt:-1.5deg;position:relative;background:transparent;border:0;
   overflow:visible;text-align:left;padding:18px 4px 10px;color:var(--ink);width:100%;
   font-family:"Plus Jakarta Sans",system-ui,sans-serif}
-.proj:nth-child(2){--accent:var(--pink)}
+/* accents sampled from each project's own style; all seven distinct —
+   POS deep violet vs Twibbon brighter violet on purpose */
+.proj:nth-child(2){--accent:#7C3AED}
 .proj:nth-child(3){--accent:#4db8e8}
 .proj:nth-child(4){--accent:var(--orange)}
-.proj:nth-child(5){--accent:var(--green)}
-.proj:nth-child(6){--accent:#f5a623}
+.proj:nth-child(5){--accent:#3030b0}
+.proj:nth-child(6){--accent:#1d7a55}
 .proj:nth-child(7){--accent:#8b5cf6}
 .proj:nth-child(even){--tilt:1.5deg}
 /* dotted paper peeking out behind the window, bottom-right */
@@ -286,11 +288,11 @@ section h2{font-size:clamp(38px,6vw,60px);margin:4px 0 14px}
 .mock .row{display:flex;gap:8px}.mock .chipbox{flex:1;height:44px;border-radius:10px}
 .t-lab{background:linear-gradient(135deg,#2f7de1,#7ec8f7)}
 .t-trek{background:linear-gradient(135deg,#1d7a55,#7ed6a5)}
-.t-pos{background:linear-gradient(135deg,#ff7a45,#ffc94d)}
-.t-check{background:linear-gradient(135deg,#7c5cd6,#ff8fb2)}
-.t-ppdb{background:linear-gradient(135deg,#2743c7,#4db8e8)}
-.t-twibbon{background:linear-gradient(135deg,#f5a623,#ff6b9d)}
-.t-sikeu{background:linear-gradient(135deg,#0a84ff,#bf5af2)}
+.t-pos{background:linear-gradient(135deg,#7C3AED,#A855F7)}
+.t-check{background:linear-gradient(135deg,#3030b0,#5a5ae0)}
+.t-ppdb{background:linear-gradient(135deg,#ff7a45,#ffc94d)}
+.t-twibbon{background:linear-gradient(135deg,#8b5cf6,#c4b5fd)}
+.t-sikeu{background:linear-gradient(135deg,#4db8e8,#7ec8f7)}
 .proj-body{display:block;position:relative;z-index:2;margin-top:-25px;padding:0 16px}
 .proj-body h3{display:inline-block;margin:0;background:var(--card);color:var(--ink);
   border:1.5px solid var(--ink);border-radius:14px;padding:5px 15px 8px;
