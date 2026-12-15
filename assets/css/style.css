@@ -238,15 +238,15 @@ section h2{font-size:clamp(38px,6vw,60px);margin:4px 0 14px}
    frame's bottom edge, and a hard colourful offset shadow in the
    project's own accent. Hover straightens and lifts the window. */
 .work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 28px;padding-top:8px}
-.proj{--accent:var(--orange);--tilt:-1.5deg;position:relative;background:transparent;border:0;
+.proj{--accent:var(--blue);--tilt:-1.5deg;position:relative;background:transparent;border:0;
   overflow:visible;text-align:left;padding:18px 4px 10px;color:var(--ink);width:100%;
   font-family:"Plus Jakarta Sans",system-ui,sans-serif}
-.proj:nth-child(2){--accent:#8b5cf6}
+.proj:nth-child(2){--accent:var(--pink)}
 .proj:nth-child(3){--accent:#4db8e8}
-.proj:nth-child(4){--accent:var(--pink)}
+.proj:nth-child(4){--accent:var(--orange)}
 .proj:nth-child(5){--accent:var(--green)}
 .proj:nth-child(6){--accent:#f5a623}
-.proj:nth-child(7){--accent:var(--blue)}
+.proj:nth-child(7){--accent:#8b5cf6}
 .proj:nth-child(even){--tilt:1.5deg}
 /* dotted paper peeking out behind the window, bottom-right */
 .proj::before{content:"";position:absolute;z-index:0;right:-4px;top:56px;width:52%;height:190px;
