@@ -34,7 +34,7 @@ var PROJECTS=[
   problem:"Every week, Informatics students have to write practicum reports in the same format, over and over. Doing it manually is slow and the formatting is easy to get wrong.",
   built:"LabCraft is a web wizard: pick the practicum and its schedule slot, fill in your data, and a clean, ready-to-submit report is generated for you. It has an admin panel, saved drafts, and schedule slots for each practicum (Data Structures, Databases, Data Communication & Computer Networks, Statistics).",
   points:["A step-by-step wizard so no section gets skipped","Saved drafts you can pick up anytime","SQLite in WAL mode so it stays fast under shared use","An admin panel for managing access"],
-  link:"https://andimardiansa.pythonanywhere.com",linkLabel:"Open LabCraft ↗"},
+  link:"https://labcraft.mardiansa.my.id",linkLabel:"Open LabCraft ↗"},
  {id:"pos",img:"assets/img/pos-kasir.png",alt:"POS-Offline cashier screen for the Warmindo Anca demo store — warmindo product grid with a cart totaling Rp 16.000",title:"POS-Offline",cls:"t-pos",tagline:"An offline point-of-sale app for small businesses — it works without internet.",
   gallery:[
    ["assets/img/pos-kasir.png","Cashier — product grid & cart"],
@@ -78,7 +78,7 @@ var PROJECTS=[
   problem:"Practicum assistants have to review dozens of reports every week. With manual records, grades and revision notes easily get lost — and students have no idea whether their report has been checked yet.",
   built:"laprak-checker is a web app for assistants: log in with an assistant account, review incoming reports, and give grades and revision notes — all recorded neatly in one place. The layout is responsive, so it works well on a phone in the lab.",
   points:["Assistant accounts with individual profiles","Grades and revision notes recorded per report","A responsive UI, comfortable on phone and laptop","Deployed and used for practicums"],
-  link:"https://laprak-checker.wuaze.com",linkLabel:"Open laprak-checker ↗"},
+  link:"https://laprakchecker.mardiansa.my.id",linkLabel:"Open laprak-checker ↗"},
  {id:"trekkit",img:"assets/img/project-trekkit.jpg",alt:"TrekKit homepage after login — camping gear rental with the full catalog",title:"TrekKit",cls:"t-trek",tagline:"A camping gear rental system — catalog, cart, and reservations.",
   tags:["PHP native","MySQL","Live"],
   meta:[["Role","Solo builder"],["Status","Live"],["Year","2026"]],

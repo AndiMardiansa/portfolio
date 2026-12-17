@@ -11,11 +11,11 @@ Personal portfolio website of **Andi Mardiansa (Anca)** — Informatics student 
 
 | Project | What it is | Link |
 |---|---|---|
-| **LabCraft** | Auto-generates practicum reports (.docx) with Google Gemini AI — Flask + SQLite | [Live](https://andimardiansa.pythonanywhere.com) |
+| **LabCraft** | Auto-generates practicum reports (.docx) with Google Gemini AI — Flask + SQLite | [Live](https://labcraft.mardiansa.my.id) |
 | **POS-Offline** | Offline point-of-sale app for small businesses — Expo / React Native + TypeScript | [GitHub](https://github.com/AndiMardiansa/POS-Offline) |
 | **SiKeu Mahasiswa** | Student finance manager — income, expenses, savings targets, monthly reports — PHP native + PDO + MySQL | [GitHub](https://github.com/AndiMardiansa/sikeu-mahasiswa) |
 | **Aplikasi PPDB** | New-student admission app for SMK Negeri 3 Palu — Laravel 12 + MySQL | [Live](https://ppdb-smkn3palu.wuaze.com) |
-| **laprak-checker** | AI report evaluation system for practicum assistants — Laravel | [Live](https://laprak-checker.wuaze.com) |
+| **laprak-checker** | AI report evaluation system for practicum assistants — Laravel | [Live](https://laprakchecker.mardiansa.my.id) |
 | **TrekKit** | Camping-gear rental system — PHP + MySQL | [Live](https://trekkit-rental.wuaze.com) |
 | **Twibbon Generator** | Twibbon pixel generator "MENARIK" Season 5 — chroma key green screen in the browser | [GitHub](https://github.com/AndiMardiansa/twibbon-menarik) |
 
