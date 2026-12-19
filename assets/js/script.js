@@ -72,7 +72,7 @@ var PROJECTS=[
   built:"The PPDB App is built on Laravel 12 + MySQL: prospective students register and fill in the admission form online, while the school admin manages applicant data from a dashboard. It is deployed with SSL and publicly accessible.",
   points:["Online registration and admission forms","An admin dashboard for applicant data","Laravel 12 + MySQL, with a clean modern-framework structure","Live with SSL on a public subdomain"],
   link:"https://ppdb-smkn3palu.wuaze.com",linkLabel:"Open the PPDB App ↗"},
- {id:"checker",img:"assets/img/project-laprak-checker.jpg",alt:"laprak-checker dashboard — 8 documents, 8 analysed",title:"laprak-checker",cls:"t-check",tagline:"A tool for practicum assistants to review and grade student reports.",
+ {id:"checker",img:"assets/img/project-laprak-checker.jpg",alt:"laprak-checker dashboard full page — 8 documents, average score 93.1/100",title:"laprak-checker",cls:"t-check",tagline:"A tool for practicum assistants to review and grade student reports.",
   tags:["PHP","MySQL","Live"],
   meta:[["Role","Solo builder"],["Status","Live & in use"],["Year","2026"]],
   problem:"Practicum assistants have to review dozens of reports every week. With manual records, grades and revision notes easily get lost — and students have no idea whether their report has been checked yet.",
