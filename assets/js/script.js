@@ -3,6 +3,7 @@ var PROJECTS=[
  {id:"labcraft",img:"assets/img/project-labcraft.jpg",alt:"LabCraft homepage after login — the automatic practicum report generator for LabTIF UAD",title:"LabCraft",cls:"t-lab",tagline:"A practicum report generator my classmates actually use.",
   gallery:[
    ["assets/img/labcraft-hero.png","Homepage — hero"],
+   ["assets/img/labcraft-login.png","Sign in"],
    ["assets/img/labcraft-wizard-1.png","Wizard — Step 1: Module & Profile"],
    ["assets/img/labcraft-wizard-2.png","Wizard — Step 2: Pre-Test"],
    ["assets/img/labcraft-wizard-3.png","Wizard — Step 3: Practicum Steps"],
@@ -13,9 +14,9 @@ var PROJECTS=[
    ["assets/img/labcraft-riwayat.png","History"],
    ["assets/img/labcraft-faq.png","FAQ"],
    ["assets/img/labcraft-pengembang.png","Developers"],
-   ["assets/img/labcraft-login.png","Sign in"],
    ["assets/img/labcraft-signup.png","Sign up"],
    ["assets/img/labcraft-hero-m.png","Homepage — hero (mobile)"],
+   ["assets/img/labcraft-login-m.png","Sign in (mobile)"],
    ["assets/img/labcraft-wizard-1-m.png","Wizard — Step 1: Module & Profile (mobile)"],
    ["assets/img/labcraft-wizard-2-m.png","Wizard — Step 2: Pre-Test (mobile)"],
    ["assets/img/labcraft-wizard-3-m.png","Wizard — Step 3: Practicum Steps (mobile)"],
@@ -26,7 +27,6 @@ var PROJECTS=[
    ["assets/img/labcraft-riwayat-m.png","History (mobile)"],
    ["assets/img/labcraft-faq-m.png","FAQ (mobile)"],
    ["assets/img/labcraft-pengembang-m.png","Developers (mobile)"],
-   ["assets/img/labcraft-login-m.png","Sign in (mobile)"],
    ["assets/img/labcraft-signup-m.png","Sign up (mobile)"]
   ],
   tags:["Python","SQLite","Live"],
