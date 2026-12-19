@@ -1,6 +1,6 @@
 /* ---------- data ---------- */
 var PROJECTS=[
- {id:"labcraft",img:"assets/img/project-labcraft.jpg",alt:"LabCraft homepage after login — the automatic practicum report generator for LabTIF UAD",title:"LabCraft",cls:"t-lab",tagline:"A practicum report generator my classmates actually use.",
+ {id:"labcraft",img:"assets/img/project-labcraft.jpg",alt:"LabCraft homepage and sign-in page side by side — the automatic practicum report generator for LabTIF UAD",title:"LabCraft",cls:"t-lab",tagline:"A practicum report generator my classmates actually use.",
   gallery:[
    ["assets/img/labcraft-hero.png","Homepage — hero"],
    ["assets/img/labcraft-login.png","Sign in"],
