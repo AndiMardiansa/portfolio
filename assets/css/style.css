@@ -22,16 +22,19 @@ h1,h2,.serif{font-family:"Playfair Display",Georgia,serif;font-weight:500;line-h
 
 /* NAV — location pill | glass pill menu | theme + hamburger */
 nav{position:fixed;top:0;left:clamp(14px,3vw,34px);right:clamp(14px,3vw,34px);z-index:60;display:flex;align-items:flex-start;justify-content:space-between;
-  gap:14px;padding:18px 0;pointer-events:none}
+  gap:14px;padding:18px 0;pointer-events:none;transform:translateZ(0);will-change:transform}
 nav>*{pointer-events:auto}
-.loc-pill{display:flex;align-items:center;gap:10px;background:rgba(38,55,79,.55);backdrop-filter:blur(12px);
+.loc-pill{display:flex;align-items:center;gap:10px;background:rgba(38,55,79,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
   border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:6px 18px 6px 6px;
   font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 10px 26px rgba(18,35,63,.22);white-space:nowrap}
 .loc-pill img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:center}
-.loc-pill .loc-avail{display:none}
 .loc-pill .avail-dot{width:9px;height:9px;border-radius:50%;background:var(--yellow);flex:none;
-  box-shadow:0 0 0 4px rgba(255,201,77,.25)}
-.navlinks{display:flex;align-items:center;gap:4px;background:rgba(52,84,120,.42);backdrop-filter:blur(14px);
+  box-shadow:0 0 0 4px rgba(255,201,77,.25);animation:avail-pulse 2.2s ease-out infinite}
+@keyframes avail-pulse{
+  0%{box-shadow:0 0 0 4px rgba(255,201,77,.45)}
+  70%{box-shadow:0 0 0 11px rgba(255,201,77,0)}
+  100%{box-shadow:0 0 0 4px rgba(255,201,77,0)}}
+.navlinks{display:flex;align-items:center;gap:4px;background:rgba(52,84,120,.42);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
   border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px;box-shadow:0 12px 30px rgba(18,35,63,.2)}
 .navlinks a{text-decoration:none;font-weight:500;font-size:15.5px;padding:10px 17px;border-radius:999px;color:#fff}
 .navlinks a:hover{background:rgba(255,255,255,.18)}
@@ -539,8 +542,6 @@ html.has-cursor,html.has-cursor *{cursor:none!important}
 @media(max-width:1180px){
   .navlinks{display:none}
   .burger{display:flex}
-  .loc-pill .loc-place{display:none}
-  .loc-pill .loc-avail{display:inline}
 }
 @media(max-width:880px){
   .hero-grid,.about-grid{grid-template-columns:minmax(0,1fr)}
